@@ -133,7 +133,7 @@
   <button class="btn-primary" onclick="loginUserDesa()">🔓 Masuk ke Aplikasi</button>
 </div>
 
-<div class="container hidden" id="kontainerUtama">🚪 Keluar
+<div class="container hidden" id="kontainerUtama">
   <!-- TAB 1: FORM INPUT ASET DESA -->
   <div id="tab-input" class="card">
     <h3 style="margin-top:0; color:#1e3a8a;">📝 Pencatatan Aset Desa Baru (Permendagri No. 3 Tahun 2024)</h3>
@@ -1122,7 +1122,7 @@
     const labelSmb = sumber === "SEMUA" ? "Semua Sumber Anggaran" : sumber;
 
     document.getElementById('judulLaporanCetak').innerText = judulPeriode;
-    document.getElementById('subJudulLaporanCetak').innerText = `Tahun Anggaran: ${tahun} | Golongan: ${labelGol} | Sumber: ${labelSmb}`;
+    document.getElementById('subJudulLaporanCetak').innerText = `Tahun Anggaran: ${tahun} | Golongan: ${labelGol} ;
     document.getElementById('ttdTanggalTampil').innerText = tglTtd;
 
     document.body.classList.remove('mode-stiker');
