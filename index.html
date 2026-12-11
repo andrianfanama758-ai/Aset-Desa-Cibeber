@@ -73,6 +73,7 @@
       th, td { border: 1px solid #000 !important; padding: 5px 6px; font-size: 0.74rem; color: #000; }
       tfoot td { background: #e2e8f0 !important; font-weight: bold; }
       .gol-grid { display: none !important; }
+      .summary-box { background: #f8fafc !important; border: 1px solid #000 !important; border-left: 4px solid #000 !important; padding: 8px 10px !important; margin-top: 10px !important; page-break-inside: avoid; }
       .ttd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 28px; text-align: center; font-size: 0.82rem; page-break-inside: avoid; }
       body.mode-stiker .container { display: none !important; }
       body.mode-stiker #modalStiker { position: static; background: none; padding: 0; display: block !important; }
@@ -189,10 +190,7 @@
         <label>No. Sertifikat / Pabrik / Rangka / Mesin / BPKB</label>
         <input type="text" id="noDokumen" placeholder="Contoh: SHM No. 0012 / T-4567-AB">
       </div>
-      <div class="form-group">
-        <label>Tanggal Perolehan</label>
-        <input type="date" id="tglPerolehan" onchange="sinkronTahunDariTanggal()">
-      </div>
+    
       <div class="form-group">
         <label>Tahun Perolehan</label>
         <input type="number" id="tahunPerolehan" value="2026" min="1945" max="2099">
@@ -338,10 +336,6 @@
         <input type="text" id="cariAset" placeholder="Ketik nama aset atau kode..." onkeyup="renderBukuInventaris()">
       </div>
     </div>
-    <div class="summary-box">
-      <p>Total Item Aset (Sesuai Filter): <strong id="totItemAset">0</strong> Jenis Barang (<strong id="totUnitAset">0</strong> Unit) | Total Nilai Kekayaan Desa: <strong id="totNilaiAset" style="color:#1e3a8a; font-size:1.05rem;">Rp 0</strong></p>
-      <p style="font-size:0.83rem;">Kondisi Baik: <strong id="totBaik" style="color:#166534;">0</strong> | Rusak Ringan: <strong id="totRR" style="color:#d97706;">0</strong> | Rusak Berat: <strong id="totRB" style="color:#dc2626;">0</strong></p>
-    </div>
 
     <div class="table-responsive">
       <table>
@@ -351,7 +345,7 @@
             <th rowspan="2">Kode Barang & NUP</th>
             <th rowspan="2">Nama Jenis Barang</th>
             <th rowspan="2">Merk / Type / Luas / No. Dokumen</th>
-            <th rowspan="2">Tgl & Thn Perolehan</th>
+            <th rowspan="2">Tahun Perolehan</th>
             <th rowspan="2">Asal-Usul / Sumber Anggaran</th>
             <th rowspan="2">Lokasi / Ruangan</th>
             <th rowspan="2">Jml & Satuan</th>
@@ -371,6 +365,10 @@
         <tfoot id="footBukuAset"></tfoot>
       </table>
     </div>
+    <div class="summary-box" style="margin-top: 12px;">
+   <p>Total Item Aset (Sesuai Filter): <strong id="totItemAset">0</strong> Jenis Barang (<strong id="totUnitAset">0</strong> Unit) | Total Nilai Kekayaan Desa: <strong id="totNilaiAset" style="color:#1e3a8a; font-size:1.05rem;">Rp 0</strong></p>
+   <p style="font-size:0.83rem;">Kondisi Baik: <strong id="totBaik" style="color:#166534;">0</strong> | Rusak Ringan: <strong id="totRR" style="color:#d97706;">0</strong> | Rusak Berat: <strong id="totRB" style="color:#dc2626;">0</strong></p>
+ </div>
     <!-- BLOK TANDA TANGAN RESMI SESUAI PERMENDAGRI NO. 3 TAHUN 2024 -->
     <div class="ttd-grid">
       <div>
@@ -598,7 +596,6 @@
   const now = new Date();
   const tglHariIni = now.toISOString().slice(0, 10);
   const tahunIni = now.getFullYear();
-  document.getElementById('tglPerolehan').value = tglHariIni;
   document.getElementById('tahunPerolehan').value = tahunIni;
   document.getElementById('filterTahun').value = tahunIni;
   document.getElementById('tglLaporanManual').value = `Cibeber, 31 Desember ${tahunIni}`;
@@ -874,7 +871,7 @@
     const namaBarang = document.getElementById('namaBarang').value.trim();
     const spesifikasi = document.getElementById('spesifikasiBarang').value.trim();
     const noDokumen = document.getElementById('noDokumen').value.trim();
-    const tglPerolehan = document.getElementById('tglPerolehan').value;
+    const tglPerolehan = "";
     const tahunPerolehan = parseInt(document.getElementById('tahunPerolehan').value) || new Date().getFullYear();
     const asalUsul = document.getElementById('asalUsul').value;
     const lokasi = document.getElementById('lokasiBarang').value.trim() || "Kantor Desa Cibeber";
@@ -932,7 +929,6 @@
     document.getElementById('namaBarang').value = item.namaBarang || "";
     document.getElementById('spesifikasiBarang').value = item.spesifikasi || "";
     document.getElementById('noDokumen').value = item.noDokumen || "";
-    document.getElementById('tglPerolehan').value = item.tglPerolehan || "";
     document.getElementById('tahunPerolehan').value = item.tahunPerolehan || 2026;
     document.getElementById('asalUsul').value = item.asalUsul || "APBDes - Dana Desa (DD)";
     document.getElementById('lokasiBarang').value = item.lokasi || "";
@@ -1059,7 +1055,7 @@
         else if (item.kondisi === "Rusak Berat") totRB += jml;
 
         const spekGabung = [item.spesifikasi, item.noDokumen].filter(Boolean).join(" • ") || "-";
-        const tglTampil = item.tglPerolehan ? `${item.tglPerolehan} (${item.tahunPerolehan})` : item.tahunPerolehan;
+        const tglTampil = item.tahunPerolehan || "-";
 
         tbody.innerHTML += `
           <tr>
@@ -1124,7 +1120,7 @@
     const labelSmb = sumber === "SEMUA" ? "Semua Sumber Anggaran" : sumber;
 
     document.getElementById('judulLaporanCetak').innerText = judulPeriode;
-    document.getElementById('subJudulLaporanCetak').innerText = `Tahun Anggaran: ${tahun} | Golongan: ${labelGol} | Sumber: ${labelSmb}`;
+    document.getElementById('subJudulLaporanCetak').innerText = `Tahun: ${tahun} | Golongan: ${labelGol} | Sumber: ${labelSmb}`;
     document.getElementById('ttdTanggalTampil').innerText = tglTtd;
 
     document.body.classList.remove('mode-stiker');
