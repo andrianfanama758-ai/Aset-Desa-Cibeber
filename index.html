@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Inventaris Aset Desa Cibeber - Permendagri No. 3 Tahun 2024</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; }
+    header { background: #1e3a8a; color: white; padding: 15px 20px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.14); }
+    header h1 { margin: 0; font-size: 1.18rem; }
+    header p { margin: 4px 0 0; font-size: 0.84rem; opacity: 0.92; }
+    .tabs { display: flex; background: #dbeafe; border-bottom: 2px solid #bfdbfe; overflow-x: auto; }
+    .tab-btn { flex: 1; min-width: 120px; padding: 11px 8px; border: none; background: none; font-weight: bold; cursor: pointer; font-size: 0.82rem; color: #1e40af; white-space: nowrap; }
+    .tab-btn.active { background: white; color: #1e3a8a; border-bottom: 3px solid #1e3a8a; }
+    .container { max-width: 1120px; margin: 16px auto; padding: 0 12px; }
+    .card { background: white; padding: 18px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .hidden { display: none !important; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; font-size: 0.85rem; }
+    input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #1e3a8a; }
+    input[readonly] { background: #f1f5f9; color: #334155; font-weight: 600; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row .form-group { flex: 1; min-width: 150px; }
+    button.btn-primary { width: 100%; padding: 12px; background: #1e3a8a; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+    button.btn-primary:hover { background: #1e40af; }
+    button.btn-success { padding: 8px 12px; background: #15803d; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    button.btn-print { padding: 8px 12px; background: #4f46e5; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    button.btn-warning { padding: 8px 12px; background: #d97706; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem; }
+    button.btn-sm-edit { padding: 4px 7px; background: #0284c7; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
+    button.btn-sm-label { padding: 4px 7px; background: #15803d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; font-weight: bold; margin: 2px 0; }
+    button.btn-danger { padding: 4px 7px; background: #dc2626; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.74rem; margin: 2px 0; }
+    .summary-box { background: #eff6ff; padding: 12px; border-radius: 6px; margin-bottom: 14px; border-left: 4px solid #1e3a8a; }
+    .summary-box p { margin: 4px 0; font-size: 0.9rem; }
+    .gol-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 15px; }
+    .gol-card { padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 0.82rem; }
+    .gol-card h4 { margin: 0 0 4px; color: #1e3a8a; font-size: 0.84rem; }
+    .gol-card .angka { font-size: 1rem; font-weight: bold; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.8rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; color: #1e293b; text-align: center; }
+    tfoot td { background: #f1f5f9; font-weight: bold; color: #0f172a; border-top: 2px solid #64748b; }
+    .table-responsive { overflow-x: auto; }
+    .badge { padding: 3px 7px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; display: inline-block; }
+    .badge-baik { background: #dcfce7; color: #166534; }
+    .badge-rr { background: #fef3c7; color: #92400e; }
+    .badge-rb { background: #fee2e2; color: #991b1b; }
+    .badge-kode { background: #dbeafe; color: #1e40af; padding: 2px 6px; border-radius: 5px; font-size: 0.74rem; font-weight: bold; font-family: monospace; }
+    .status-conn { font-size: 0.78rem; padding: 4px 10px; border-radius: 12px; display: inline-block; margin-top: 6px; font-weight: bold; }
+    .online { background: #dcfce7; color: #166534; }
+    .offline { background: #fee2e2; color: #991b1b; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 15px; overflow-y: auto; }
+    .modal-box { background: white; padding: 22px; border-radius: 10px; max-width: 380px; width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.25); text-align: center; }
+    .modal-box.stiker-box { max-width: 440px; text-align: left; border: 2px solid #0f172a; }
+    .modal-box h3 { margin-top: 0; color: #1e3a8a; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
+    .modal-actions button { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .stiker-card { border: 2px solid #000; padding: 10px; font-family: Arial, sans-serif; }
+    .stiker-header { text-align: center; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 8px; font-weight: bold; font-size: 0.85rem; }
+    .stiker-kode { text-align: center; font-size: 1.15rem; font-weight: bold; font-family: monospace; background: #f1f5f9; border: 1px solid #000; padding: 5px; margin: 6px 0; }
+    .ttd-grid { display: none; }
+    .print-header { display: none; }
+    @media print {
+      body { background: white; }
+      header, .tabs, .no-print, .col-aksi { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; padding: 0; margin: 0; }
+      .print-header { display: block; text-align: center; border-bottom: 3px double #000; padding-bottom: 10px; margin-bottom: 14px; }
+      .print-header h3 { margin: 0; font-size: 0.95rem; text-transform: uppercase; }
+      .print-header h2 { margin: 2px 0; font-size: 1.15rem; text-transform: uppercase; }
+      .print-header p { margin: 2px 0; font-size: 0.82rem; }
+      th, td { border: 1px solid #000 !important; padding: 5px 6px; font-size: 0.74rem; color: #000; }
+      tfoot td { background: #e2e8f0 !important; font-weight: bold; }
+      .gol-grid { display: none !important; }
+      .ttd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 28px; text-align: center; font-size: 0.82rem; page-break-inside: avoid; }
+      body.mode-stiker .container { display: none !important; }
+      body.mode-stiker #modalStiker { position: static; background: none; padding: 0; display: block !important; }
+      body.mode-stiker .stiker-box { box-shadow: none; max-width: 340px; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🏛️ SISTEM INVENTARISASI ASET DESA CIBEBER</h1>
+  <p>Sesuai Permendagri No. 3 Tahun 2024 • Kec. Kiarapedes, Kab. Purwakarta</p>
+  <div id="connStatus" class="status-conn offline">Menghubungkan ke Database Desa...</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" id="btn-input" onclick="pilihTab('input')">➕ Input Aset Desa</button>
+  <button class="tab-btn" id="btn-buku" onclick="pilihTab('buku')">📋 Buku Inventaris & Laporan</button>
+  <button class="tab-btn" id="btn-kir" onclick="pilihTab('kir')">🚪 KIR (Per Ruangan)</button>
+  <button class="tab-btn" id="btn-rekap" onclick="pilihTab('rekap')">📊 Rekap Kondisi & Sumber</button>
+  <button class="tab-btn" id="btn-pengaturan" onclick="pilihTab('pengaturan')">⚙️ Kop, TTD & Sandi</button>
+</div>
+<!-- MODAL LOGIN PENGATURAN -->
+<div id="modalLogin" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>🔐 Akses Pengaturan Desa</h3>
+    <p style="font-size:0.85rem; color:#64748b; margin-bottom:15px;">Masukkan password admin pengelola aset desa untuk mengubah pejabat penanda tangan atau sandi.</p>
+    <input type="password" id="inputPassword" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter') cekPassword()">
+    <div class="modal-actions">
+      <button style="background:#e2e8f0; color:#334155;" onclick="tutupModal()">Batal</button>
+      <button style="background:#1e3a8a; color:white;" onclick="cekPassword()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL STIKER / LABEL KODE BARANG ASET DESA -->
+<div id="modalStiker" class="modal-overlay hidden">
+  <div class="modal-box stiker-box">
+    <div class="stiker-card" id="isiStiker"></div>
+    <div class="modal-actions no-print" style="margin-top:15px;">
+      <button style="background:#e2e8f0; color:#334155;" onclick="tutupStiker()">Tutup</button>
+      <button style="background:#15803d; color:white;" onclick="cetakStiker()">🖨️ Cetak Label Aset</button>
+    </div>
+  </div>
+</div>
+<!-- LAYAR LOGIN USER ASET DESA -->
+<div id="layarLoginUtama" style="max-width:400px; margin:30px auto; padding:22px; background:white; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); border-top:4px solid #1e3a8a;">
+  <h3 style="margin-top:0; color:#1e3a8a; text-align:center;">🔐 Login Pengurus Aset Desa</h3>
+  <p style="font-size:0.84rem; color:#64748b; text-align:center; margin-top:-6px;">Masukkan Username dan Sandi untuk mengakses Sistem Inventaris Aset Desa Cibeber.</p>
+  <div class="form-group">
+    <label>Username</label>
+    <input type="text" id="loginUserDesa" placeholder="Masukkan username...">
+  </div>
+  <div class="form-group">
+    <label>Sandi / Password</label>
+    <input type="password" id="loginPassDesa" placeholder="Masukkan sandi..." onkeydown="if(event.key==='Enter') loginUserDesa()">
+  </div>
+  <button class="btn-primary" onclick="loginUserDesa()">🔓 Masuk ke Aplikasi</button>
+</div>
+
+<div class="container hidden" id="kontainerUtama">🚪 Keluar
+  <!-- TAB 1: FORM INPUT ASET DESA -->
+  <div id="tab-input" class="card">
+    <h3 style="margin-top:0; color:#1e3a8a;">📝 Pencatatan Aset Desa Baru (Permendagri No. 3 Tahun 2024)</h3>
+    <p style="font-size:0.84rem; color:#64748b; margin-top:-6px;">Kode barang dibuat otomatis sesuai golongan, sementara <b>Nomor Urut Pendaftaran (NUP)</b> dapat diisi manual atau otomatis.</p>
+
+    <div class="row">
+      <div class="form-group">
+        <label>1. Golongan Aset Desa (Permendagri)</label>
+        <select id="golonganAset" onchange="updateKodeBarang()">
+          <option value="01">01 - Tanah</option>
+          <option value="02" selected>02 - Peralatan dan Mesin</option>
+          <option value="03">03 - Gedung dan Bangunan</option>
+          <option value="04">04 - Jalan, Irigasi dan Jaringan</option>
+          <option value="05">05 - Aset Tetap Lainnya</option>
+          <option value="06">06 - Konstruksi Dalam Pengerjaan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>2. Sub-Bidang / Kategori</label>
+        <select id="bidangAset" onchange="updateKodeBarang()"></select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Kode Barang (Otomatis)</label>
+        <input type="text" id="kodeBarang" readonly>
+      </div>
+      <div class="form-group">
+        <label>NUP / No. Register (Manual)</label>
+        <input type="text" id="nupBarang" placeholder="Contoh: 0001">
+      </div>
+      <div class="form-group">
+        <label>Kode Aset Gabungan</label>
+        <input type="text" id="kodeGabungan" readonly>
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label>Nama Jenis Barang / Aset</label>
+        <input type="text" id="namaBarang" placeholder="Contoh: Laptop Kerja / Tanah Kas Desa / Motor Dinas">
+      </div>
+      <div class="form-group">
+        <label>Merk / Type / Konstruksi / Luas</label>
+        <input type="text" id="spesifikasiBarang" placeholder="Contoh: Asus Core i5 / Luas 1.200 m² / Beton">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>No. Sertifikat / Pabrik / Rangka / Mesin / BPKB</label>
+        <input type="text" id="noDokumen" placeholder="Contoh: SHM No. 0012 / T-4567-AB">
+      </div>
+      <div class="form-group">
+        <label>Tanggal Perolehan</label>
+        <input type="date" id="tglPerolehan" onchange="sinkronTahunDariTanggal()">
+      </div>
+      <div class="form-group">
+        <label>Tahun Perolehan</label>
+        <input type="number" id="tahunPerolehan" value="2026" min="1945" max="2099">
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label>Asal-Usul / Sumber Anggaran</label>
+        <select id="asalUsul">
+          <option value="Kekayaan Asli Desa">Kekayaan Asli Desa</option>
+          <option value="Pendapatan Asli Desa (PAD)">Pendapatan Asli Desa (PAD)</option>
+          <option value="APBDes - Dana Desa (DD)" selected>APBDes - Dana Desa (DD)</option>
+          <option value="APBDes - Alokasi Dana Desa (ADD)">APBDes - Alokasi Dana Desa (ADD)</option>
+          <option value="APBDes - Bagi Hasil Pajak & Retribusi (PBH)">APBDes - Bagi Hasil Pajak & Retribusi (PBH)</option>
+          <option value="Bantuan Pemerintah (Pusat/Provinsi/Kabupaten)">Bantuan Pemerintah (Pusat/Provinsi/Kabupaten)</option>
+          <option value="Hibah / Sumbangan Pihak Ketiga">Hibah / Sumbangan Pihak Ketiga</option>
+          <option value="Perolehan Lain yang Sah">Perolehan Lain yang Sah</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Lokasi / Ruangan Penempatan</label>
+        <input type="text" id="lokasiBarang" list="daftarRuangan" placeholder="Contoh: Ruang Kepala Desa / Dusun I">
+        <datalist id="daftarRuangan">
+          <option value="Ruang Kepala Desa">
+          <option value="Ruang Sekretaris Desa">
+          <option value="Ruang Kaur TU & Umum">
+          <option value="Ruang Kaur Keuangan">
+          <option value="Ruang Kasi Pemerintahan">
+          <option value="Ruang Pelayanan Umum">
+          <option value="Aula Kantor Desa">
+          <option value="Gudang Aset Desa">
+        </datalist>
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label>Jumlah Barang</label>
+        <input type="number" id="jumlahBarang" value="1" min="1">
+      </div>
+      <div class="form-group">
+        <label>Satuan</label>
+        <select id="satuanBarang">
+          <option value="Unit">Unit</option>
+          <option value="Buah">Buah</option>
+          <option value="Bidang">Bidang</option>
+          <option value="Paket">Paket</option>
+          <option value="Set">Set</option>
+          <option value="Meter">Meter</option>
+          <option value="Ekor">Ekor</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Kondisi Barang</label>
+        <select id="kondisiBarang">
+          <option value="Baik">Baik (B)</option>
+          <option value="Rusak Ringan">Rusak Ringan (RR)</option>
+          <option value="Rusak Berat">Rusak Berat (RB)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Nilai Perolehan / Harga (Rp)</label>
+        <input type="number" id="nilaiPerolehan" value="0" min="0" placeholder="Contoh: 8500000">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Keterangan Tambahan (Opsional)</label>
+      <input type="text" id="keteranganBarang" placeholder="Contoh: Pengadaan Tahap I Tahun 2026 / Batas Utara Jalan Desa">
+    </div>
+
+    <button class="btn-primary" id="btnSimpanAset" onclick="simpanAset()">💾 Simpan ke Buku Inventaris Aset Desa</button>
+    <button class="btn-warning hidden" id="btnBatalEdit" style="width:100%; margin-top:8px;" onclick="batalEdit()">❌ Batal Edit</button>
+  </div>
+
+  <!-- TAB 2: BUKU INVENTARIS ASET DESA & LAPORAN SEMESTER I / SEMESTER II -->
+  <div id="tab-buku" class="card hidden">
+    <div class="print-header">
+      <h3 id="kopPemda">PEMERINTAH KABUPATEN PURWAKARTA</h3>
+      <h3 id="kopKec">KECAMATAN KIARAPEDES</h3>
+      <h2 id="kopDesa">PEMERINTAH DESA CIBEBER</h2>
+      <p id="kopAlamat">Alamat: Kantor Desa Cibeber, Kec. Kiarapedes, Kab. Purwakarta</p>
+      <hr style="border:1px solid #000; margin:6px 0;">
+      <h2 id="judulLaporanCetak" style="font-size:1.05rem;">BUKU INVENTARIS ASET DESA</h2>
+      <p id="subJudulLaporanCetak" style="font-weight:bold;"></p>
+    </div>
+
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3 style="margin:0;">📋 Buku Inventaris Aset Desa (Format Permendagri No. 3/2024)</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-print" onclick="cetakLaporanBuku()">🖨️ Cetak Laporan Resmi</button>
+        <button class="btn-success" onclick="exportCSV()">📥 Unduh Excel (CSV)</button>
+      </div>
+    </div>
+
+    <div class="row no-print" style="margin-top:12px;">
+      <div class="form-group">
+        <label>Jenis Laporan Periodik</label>
+        <select id="filterPeriode" onchange="renderBukuInventaris()">
+          <option value="SEMUA">Semua Aset Desa (Keseluruhan)</option>
+          <option value="SEM1">Laporan Semester I (Januari - Juni)</option>
+          <option value="SEM2">Laporan Semester II (Juli - Desember)</option>
+          <option value="AKHIR_TAHUN">Laporan Akhir Tahun (Akumulasi s.d. 31 Desember)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tahun Anggaran Laporan</label>
+        <input type="number" id="filterTahun" value="2026" min="1945" max="2099" onchange="renderBukuInventaris()">
+      </div>
+      <div class="form-group">
+        <label>Tanggal Tanda Tangan Laporan (Manual)</label>
+        <input type="text" id="tglLaporanManual" value="Cibeber, 31 Desember 2026">
+      </div>
+    </div>
+    <div class="row no-print">
+      <div class="form-group">
+        <label>Filter Golongan Aset</label>
+        <select id="filterGolongan" onchange="renderBukuInventaris()">
+          <option value="SEMUA">Semua Golongan (01 - 06)</option>
+          <option value="01">01 - Tanah</option>
+          <option value="02">02 - Peralatan dan Mesin</option>
+          <option value="03">03 - Gedung dan Bangunan</option>
+          <option value="04">04 - Jalan, Irigasi dan Jaringan</option>
+          <option value="05">05 - Aset Tetap Lainnya</option>
+          <option value="06">06 - Konstruksi Dalam Pengerjaan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Filter Sumber Anggaran</label>
+        <select id="filterSumber" onchange="renderBukuInventaris()">
+          <option value="SEMUA">Semua Sumber Anggaran</option>
+          <option value="Kekayaan Asli Desa">Kekayaan Asli Desa</option>
+          <option value="Pendapatan Asli Desa (PAD)">Pendapatan Asli Desa (PAD)</option>
+          <option value="APBDes - Dana Desa (DD)">APBDes - Dana Desa (DD)</option>
+          <option value="APBDes - Alokasi Dana Desa (ADD)">APBDes - Alokasi Dana Desa (ADD)</option>
+          <option value="APBDes - Bagi Hasil Pajak & Retribusi (PBH)">APBDes - Bagi Hasil Pajak & Retribusi (PBH)</option>
+          <option value="Bantuan Pemerintah (Pusat/Provinsi/Kabupaten)">Bantuan Pemerintah</option>
+          <option value="Hibah / Sumbangan Pihak Ketiga">Hibah / Sumbangan</option>
+          <option value="Perolehan Lain yang Sah">Perolehan Lain yang Sah</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Cari Nama / Kode / Lokasi</label>
+        <input type="text" id="cariAset" placeholder="Ketik nama aset atau kode..." onkeyup="renderBukuInventaris()">
+      </div>
+    </div>
+    <div class="summary-box">
+      <p>Total Item Aset (Sesuai Filter): <strong id="totItemAset">0</strong> Jenis Barang (<strong id="totUnitAset">0</strong> Unit) | Total Nilai Kekayaan Desa: <strong id="totNilaiAset" style="color:#1e3a8a; font-size:1.05rem;">Rp 0</strong></p>
+      <p style="font-size:0.83rem;">Kondisi Baik: <strong id="totBaik" style="color:#166534;">0</strong> | Rusak Ringan: <strong id="totRR" style="color:#d97706;">0</strong> | Rusak Berat: <strong id="totRB" style="color:#dc2626;">0</strong></p>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">No</th>
+            <th rowspan="2">Kode Barang & NUP</th>
+            <th rowspan="2">Nama Jenis Barang</th>
+            <th rowspan="2">Merk / Type / Luas / No. Dokumen</th>
+            <th rowspan="2">Tgl & Thn Perolehan</th>
+            <th rowspan="2">Asal-Usul / Sumber Anggaran</th>
+            <th rowspan="2">Lokasi / Ruangan</th>
+            <th rowspan="2">Jml & Satuan</th>
+            <th colspan="3">Kondisi</th>
+            <th rowspan="2">Nilai Perolehan (Rp)</th>
+            <th rowspan="2" class="col-aksi">Aksi</th>
+          </tr>
+          <tr>
+            <th>B</th>
+            <th>RR</th>
+            <th>RB</th>
+          </tr>
+        </thead>
+        <tbody id="tabelBukuAset">
+          <tr><td colspan="13" style="text-align:center;">Belum ada data aset desa tercatat.</td></tr>
+        </tbody>
+        <tfoot id="footBukuAset"></tfoot>
+      </table>
+    </div>
+    <!-- BLOK TANDA TANGAN RESMI SESUAI PERMENDAGRI NO. 3 TAHUN 2024 -->
+    <div class="ttd-grid">
+      <div>
+        <p style="margin:0;">Mengetahui,<br><strong>KEPALA DESA CIBEBER</strong><br><small>(Pemegang Kekuasaan Pengelolaan Aset Desa)</small></p>
+        <br><br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" id="ttdNamaKades">ASEP ANWAR SADAT</p>
+      </div>
+      <div>
+        <p style="margin:0;">Diperiksa Oleh,<br><strong>SEKRETARIS DESA CIBEBER</strong><br><small>(Pembantu Pengelola Aset Desa)</small></p>
+        <br><br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" id="ttdNamaSekdes">ANDRIAN FANAMA</p>
+      </div>
+      <div>
+        <p style="margin:0;"><span id="ttdTanggalTampil">Cibeber, 31 Desember 2026</span><br><strong>KAUR TU DAN UMUM</strong><br><small>(Petugas / Pengurus Aset Desa)</small></p>
+        <br><br><br>
+        <p style="margin:0; font-weight:bold; text-decoration:underline;" id="ttdNamaKaur">SENDI RUKMANA</p>
+      </div>
+    </div>
+  </div>
+  <!-- TAB 3: KARTU INVENTARIS RUANGAN (KIR) -->
+  <div id="tab-kir" class="card hidden">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <h3 style="margin:0;">🚪 Kartu Inventaris Ruangan (KIR)</h3>
+      <button class="btn-print" onclick="cetakKIR()">🖨️ Cetak KIR Ruangan Ini</button>
+    </div>
+    <p class="no-print" style="font-size:0.84rem; color:#64748b;">Pilih ruangan kantor/fasilitas desa untuk mencetak daftar aset yang berada di dalam ruangan tersebut.</p>
+
+    <div class="row no-print">
+      <div class="form-group">
+        <label>Pilih Lokasi / Ruangan</label>
+        <select id="pilihRuanganKIR" onchange="renderKIR()">
+          <option value="">-- Pilih Ruangan --</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Penanggung Jawab Ruangan (Opsional)</label>
+        <input type="text" id="pjRuanganKIR" placeholder="Contoh: Kepala Desa / Kaur TU & Umum">
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <p>Ruangan: <strong id="kirNamaRuangan">-</strong> | Jumlah Aset: <strong id="kirTotUnit">0</strong> Unit | Total Nilai: <strong id="kirTotNilai">Rp 0</strong></p>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Kode Barang & NUP</th>
+            <th>Nama Barang</th>
+            <th>Merk / Spesifikasi</th>
+            <th>Tahun</th>
+            <th>Jumlah</th>
+            <th>Kondisi</th>
+            <th>Nilai (Rp)</th>
+          </tr>
+        </thead>
+        <tbody id="tabelKIR">
+          <tr><td colspan="8" style="text-align:center;">Pilih ruangan di atas untuk menampilkan daftar aset.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- TAB 4: REKAP PER GOLONGAN & SUMBER ANGGARAN -->
+  <div id="tab-rekap" class="card hidden">
+    <h3 style="margin-top:0; color:#1e3a8a;">📊 Rekapitulasi Kekayaan Desa Per Golongan (01 - 06)</h3>
+    <div class="gol-grid" id="gridRekapGolongan"></div>
+
+    <hr style="margin:20px 0; border:0; border-top:1px solid #cbd5e1;">
+    <h3 style="margin-top:0; color:#1e3a8a;">💰 Rekapitulasi Per Sumber Anggaran / Asal-Usul</h3>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Asal-Usul / Sumber Anggaran</th>
+            <th>Jumlah Jenis Barang</th>
+            <th>Total Unit</th>
+            <th>Total Nilai Perolehan (Rp)</th>
+          </tr>
+        </thead>
+        <tbody id="tabelRekapSumber"></tbody>
+      </table>
+    </div>
+  </div>
+  <!-- TAB 5: PENGATURAN KOP SURAT, PEJABAT PENANDA TANGAN & SANDI -->
+  <div id="tab-pengaturan" class="card hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin-top:0;">🏛️ Pengaturan Kop Laporan & Pejabat Desa Cibeber</h3>
+      <button class="btn-warning" onclick="kunciPengaturan()">🔒 Kunci</button>
+    </div>
+    <p style="font-size:0.84rem; color:#64748b;">Perubahan nama pejabat atau kop surat akan otomatis tampil pada setiap laporan cetak dan stiker label aset.</p>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Nama Kabupaten</label>
+        <input type="text" id="setPemda" value="PEMERINTAH KABUPATEN PURWAKARTA">
+      </div>
+      <div class="form-group">
+        <label>Nama Kecamatan</label>
+        <input type="text" id="setKec" value="KECAMATAN KIARAPEDES">
+      </div>
+      <div class="form-group">
+        <label>Nama Pemerintah Desa</label>
+        <input type="text" id="setDesa" value="PEMERINTAH DESA CIBEBER">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Alamat Kantor Desa</label>
+      <input type="text" id="setAlamat" value="Alamat: Kantor Desa Cibeber, Kec. Kiarapedes, Kab. Purwakarta">
+    </div>
+    <div class="row">
+      <div class="form-group">
+        <label>Kepala Desa Cibeber</label>
+        <input type="text" id="setNamaKades" value="ASEP ANWAR SADAT">
+      </div>
+      <div class="form-group">
+        <label>Sekretaris Desa Cibeber</label>
+        <input type="text" id="setNamaSekdes" value="ANDRIAN FANAMA">
+      </div>
+      <div class="form-group">
+        <label>Kaur TU dan Umum (Pengurus Aset)</label>
+        <input type="text" id="setNamaKaur" value="SENDI RUKMANA">
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="simpanPengaturanDesa()">💾 Simpan Pengaturan Kop & Pejabat</button>
+
+    <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
+    <h3 style="margin-top:0;">🔑 Ganti Password Pengaturan Aset Desa</h3>
+    <div class="form-group">
+      <label>Password Baru</label>
+      <input type="text" id="passwordBaru" placeholder="Masukkan password baru...">
+    </div>
+    <hr style="margin:24px 0; border:0; border-top:1px solid #cbd5e1;">
+    <h3 style="margin-top:0;">👤 Pengaturan Username & Sandi Login Aplikasi</h3>
+    <div class="row">
+      <div class="form-group">
+        <label>Username Login</label>
+        <input type="text" id="setUserLogin" value="asetdesa">
+      </div>
+      <div class="form-group">
+        <label>Sandi Login</label>
+        <input type="text" id="setPassLogin" value="1234">
+      </div>
+    </div>
+    <button class="btn-primary" style="background:#0284c7; margin-bottom:10px;" onclick="simpanUserLoginDesa()">💾 Simpan Username & Sandi Login</button>
+
+    <button class="btn-primary" style="background:#334155;" onclick="gantiPasswordDesa()">🔄 Simpan Password Baru</button>
+  </div>
+</div>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+  const FIREBASE_DATABASE_URL = "https://bumdes-majujaya-cibeber-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+  let db = null;
+  let semuaAset = [];
+  let keySedangEdit = null;
+  let passwordAdmin = "desa123";
+  let pengaturanTerbuka = false;
+
+  let cfgDesa = {
+    pemda: "PEMERINTAH KABUPATEN PURWAKARTA",
+    kec: "KECAMATAN KIARAPEDES",
+    desa: "PEMERINTAH DESA CIBEBER",
+    alamat: "Alamat: Kantor Desa Cibeber, Kec. Kiarapedes, Kab. Purwakarta",
+    kades: "ASEP ANWAR SADAT",
+    sekdes: "ANDRIAN FANAMA",
+    kaur: "SENDI RUKMANA"
+  };
+
+  const namaGolongan = {
+    "01": "01 - Tanah",
+    "02": "02 - Peralatan dan Mesin",
+    "03": "03 - Gedung dan Bangunan",
+    "04": "04 - Jalan, Irigasi dan Jaringan",
+    "05": "05 - Aset Tetap Lainnya",
+    "06": "06 - Konstruksi Dalam Pengerjaan"
+  };
+  let akunUserDesa = {
+    user: "asetdesa",
+    pass: "1234"
+  };
+
+  const subBidang = {
+    "01": [
+      { kode: "01.01.01", nama: "Tanah Kas Desa / Bengkok" },
+      { kode: "01.01.02", nama: "Tanah Kantor & Fasilitas Pemerintahan Desa" },
+      { kode: "01.01.03", nama: "Tanah Lapangan / Fasilitas Umum Desa" },
+      { kode: "01.01.04", nama: "Tanah Pemakaman / Wakaf Desa" }
+    ],
+    "02": [
+      { kode: "02.01.01", nama: "Kendaraan Dinas Bermotor (Roda 2 / Roda 4)" },
+      { kode: "02.02.01", nama: "Komputer, Laptop, Printer & Perangkat IT" },
+      { kode: "02.03.01", nama: "Meja, Kursi, Lemari & Meubelair Kantor" },
+      { kode: "02.04.01", nama: "Alat Elektronik, AC, Sound System & Kamera" },
+      { kode: "02.05.01", nama: "Mesin Pertanian / Peralatan Kerja Lapangan" }
+    ],
+    "03": [
+      { kode: "03.01.01", nama: "Bangunan Gedung Kantor Desa" },
+      { kode: "03.01.02", nama: "Bangunan Aula / Gedung Serbaguna" },
+      { kode: "03.01.03", nama: "Bangunan Posyandu / Polindes / Pendidikan" },
+      { kode: "03.01.04", nama: "Bangunan Pasar / Kios / Sarana BUMDes" }
+    ],
+    "04": [
+      { kode: "04.01.01", nama: "Jalan Desa / Jalan Lingkungan / Rabat Beton" },
+      { kode: "04.02.01", nama: "Jembatan Desa / Gorong-gorong" },
+      { kode: "04.03.01", nama: "Saluran Irigasi / Drainase / TPT" },
+      { kode: "04.04.01", nama: "Jaringan Air Bersih / Pipa / PJU Desa" }
+    ],
+    "05": [
+      { kode: "05.01.01", nama: "Buku Perpustakaan / Arsip / Peta Desa" },
+      { kode: "05.02.01", nama: "Barang Bercorak Kesenian / Kebudayaan / Olahraga" },
+      { kode: "05.03.01", nama: "Hewan Ternak / Tanaman Aset Desa" }
+    ],
+    "06": [
+      { kode: "06.01.01", nama: "Konstruksi Gedung / Bangunan Dalam Pengerjaan" },
+      { kode: "06.02.01", nama: "Konstruksi Jalan / Irigasi Dalam Pengerjaan" }
+    ]
+  };
+  const now = new Date();
+  const tglHariIni = now.toISOString().slice(0, 10);
+  const tahunIni = now.getFullYear();
+  document.getElementById('tglPerolehan').value = tglHariIni;
+  document.getElementById('tahunPerolehan').value = tahunIni;
+  document.getElementById('filterTahun').value = tahunIni;
+  document.getElementById('tglLaporanManual').value = `Cibeber, 31 Desember ${tahunIni}`;
+
+  function loginUserDesa() {
+    const u = document.getElementById('loginUserDesa').value.trim();
+    const p = document.getElementById('loginPassDesa').value.trim();
+    if (u === akunUserDesa.user && p === akunUserDesa.pass) {
+      localStorage.setItem('aset_cibeber_login', '1');
+      document.getElementById('loginUserDesa').value = "";
+      document.getElementById('loginPassDesa').value = "";
+      document.getElementById('layarLoginUtama').classList.add('hidden');
+      document.getElementById('kontainerUtama').classList.remove('hidden');
+      document.querySelector('.tabs').classList.remove('hidden');
+    } else {
+      alert("❌ Username atau Sandi Pengurus Aset Desa salah!");
+    }
+  }
+
+  function logoutUserDesa() {
+    if (confirm("Keluar dari Sistem Inventaris Aset Desa?")) {
+      localStorage.removeItem('aset_cibeber_login');
+      pengaturanTerbuka = false;
+      document.getElementById('kontainerUtama').classList.add('hidden');
+      document.querySelector('.tabs').classList.add('hidden');
+      document.getElementById('layarLoginUtama').classList.remove('hidden');
+    }
+  }
+
+  window.onload = function() {
+    isiDropdownBidang();
+    updateKodeBarang();
+
+    if (localStorage.getItem('aset_cibeber_login') === '1') {
+      document.getElementById('layarLoginUtama').classList.add('hidden');
+      document.getElementById('kontainerUtama').classList.remove('hidden');
+      document.querySelector('.tabs').classList.remove('hidden');
+    } else {
+      document.querySelector('.tabs').classList.add('hidden');
+    }
+    try {
+      firebase.initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
+      db = firebase.database();
+
+      db.ref(".info/connected").on("value", (snap) => {
+        const statusEl = document.getElementById('connStatus');
+        if (snap.val() === true) {
+          statusEl.innerText = "🟢 Terhubung ke Server Desa Cibeber (Online)";
+          statusEl.className = "status-conn online";
+        } else {
+          statusEl.innerText = "🔴 Mode Offline (Cek Koneksi Internet)";
+          statusEl.className = "status-conn offline";
+        }
+      });
+
+      // Sinkronisasi pengaturan kop, pejabat penanda tangan, user login & sandi
+      db.ref('pengaturan_aset_desa').on('value', (snap) => {
+        if (snap.exists()) {
+          const cfg = snap.val();
+          cfgDesa.pemda = cfg.pemda || cfgDesa.pemda;
+          cfgDesa.kec = cfg.kec || cfgDesa.kec;
+          cfgDesa.desa = cfg.desa || cfgDesa.desa;
+          cfgDesa.alamat = cfg.alamat || cfgDesa.alamat;
+          cfgDesa.kades = cfg.kades || cfgDesa.kades;
+          cfgDesa.sekdes = cfg.sekdes || cfgDesa.sekdes;
+          cfgDesa.kaur = cfg.kaur || cfgDesa.kaur;
+          if (cfg.password) passwordAdmin = cfg.password;
+
+          if (cfg.akunUser) {
+            akunUserDesa.user = cfg.akunUser.user || "asetdesa";
+            akunUserDesa.pass = cfg.akunUser.pass || "1234";
+            document.getElementById('setUserLogin').value = akunUserDesa.user;
+            document.getElementById('setPassLogin').value = akunUserDesa.pass;
+          }
+
+          document.getElementById('setPemda').value = cfgDesa.pemda;
+          document.getElementById('setKec').value = cfgDesa.kec;
+          document.getElementById('setDesa').value = cfgDesa.desa;
+          document.getElementById('setAlamat').value = cfgDesa.alamat;
+          document.getElementById('setNamaKades').value = cfgDesa.kades;
+          document.getElementById('setNamaSekdes').value = cfgDesa.sekdes;
+          document.getElementById('setNamaKaur').value = cfgDesa.kaur;
+          terapkanKopDanTTD();
+        }
+      });
+      // Sinkronisasi data inventaris aset desa real-time
+      db.ref('aset_desa_cibeber').on('value', (snapshot) => {
+        semuaAset = [];
+        snapshot.forEach((child) => {
+          semuaAset.push({ key: child.key, ...child.val() });
+        });
+        renderSemua();
+      });
+
+    } catch (e) {
+      alert("Gagal menghubungkan ke Firebase: " + e.message);
+    }
+  };
+
+  function renderSemua() {
+    updateKodeBarang();
+    renderBukuInventaris();
+    updateDaftarRuanganKIR();
+    renderKIR();
+    renderRekap();
+  }
+
+  function terapkanKopDanTTD() {
+    document.getElementById('kopPemda').innerText = cfgDesa.pemda;
+    document.getElementById('kopKec').innerText = cfgDesa.kec;
+    document.getElementById('kopDesa').innerText = cfgDesa.desa;
+    document.getElementById('kopAlamat').innerText = cfgDesa.alamat;
+    document.getElementById('ttdNamaKades').innerText = cfgDesa.kades;
+    document.getElementById('ttdNamaSekdes').innerText = cfgDesa.sekdes;
+    document.getElementById('ttdNamaKaur').innerText = cfgDesa.kaur;
+  }
+  function isiDropdownBidang() {
+    const gol = document.getElementById('golonganAset').value;
+    const selBidang = document.getElementById('bidangAset');
+    selBidang.innerHTML = "";
+    (subBidang[gol] || []).forEach(b => {
+      selBidang.innerHTML += `<option value="${b.kode}">${b.kode} - ${b.nama}</option>`;
+    });
+  }
+
+  function buatNupKosong(kodeBarang) {
+    const terpakai = new Set();
+    semuaAset.forEach(a => {
+      if (a.kodeBarang === kodeBarang && a.nup) {
+        const num = parseInt(a.nup, 10);
+        if (!isNaN(num) && num > 0) terpakai.add(num);
+      }
+    });
+    let urut = 1;
+    while (terpakai.has(urut)) {
+      urut++;
+    }
+    return String(urut).padStart(4, '0');
+  }
+
+  function updateKodeBarang() {
+    const gol = document.getElementById('golonganAset').value;
+    const selBidang = document.getElementById('bidangAset');
+    if (selBidang.options.length === 0 || !selBidang.value.startsWith(gol)) {
+      isiDropdownBidang();
+    }
+    const kodeBrg = selBidang.value || (gol + ".01.01");
+    document.getElementById('kodeBarang').value = kodeBrg;
+
+    const inputNup = document.getElementById('nupBarang');
+    if (!keySedangEdit && (!inputNup.value || inputNup.dataset.auto === "1")) {
+      inputNup.value = buatNupKosong(kodeBrg);
+      inputNup.dataset.auto = "1";
+    }
+    updateGabunganKode();
+  }
+
+  function updateGabunganKode() {
+    const kodeBrg = document.getElementById('kodeBarang').value;
+    const nup = document.getElementById('nupBarang').value.trim() || "0001";
+    document.getElementById('kodeGabungan').value = kodeBrg + "." + nup;
+  }
+
+  document.getElementById('nupBarang').addEventListener('input', function() {
+    this.dataset.auto = "0";
+    updateGabunganKode();
+  });
+
+  function sinkronTahunDariTanggal() {
+    const tgl = document.getElementById('tglPerolehan').value;
+    if (tgl) {
+      document.getElementById('tahunPerolehan').value = tgl.slice(0, 4);
+    }
+  }
+  function pilihTab(nama) {
+    if (nama !== 'pengaturan') {
+      tampilkanTab(nama);
+      renderSemua();
+      return;
+    }
+    if (pengaturanTerbuka) {
+      tampilkanTab('pengaturan');
+    } else {
+      document.getElementById('inputPassword').value = "";
+      document.getElementById('modalLogin').classList.remove('hidden');
+      setTimeout(() => document.getElementById('inputPassword').focus(), 100);
+    }
+  }
+
+  function tutupModal() {
+    document.getElementById('modalLogin').classList.add('hidden');
+  }
+
+  function cekPassword() {
+    const input = document.getElementById('inputPassword').value;
+    if (input === passwordAdmin) {
+      pengaturanTerbuka = true;
+      document.getElementById('btn-pengaturan').innerText = "⚙️ Kop, TTD & Sandi";
+      tutupModal();
+      tampilkanTab('pengaturan');
+    } else {
+      alert("❌ Password pengaturan salah!");
+      document.getElementById('inputPassword').value = "";
+      document.getElementById('inputPassword').focus();
+    }
+  }
+
+  function kunciPengaturan() {
+    pengaturanTerbuka = false;
+    document.getElementById('btn-pengaturan').innerText = "🔒 Kop, TTD & Sandi";
+    tampilkanTab('input');
+  }
+
+  function tampilkanTab(nama) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    ['tab-input', 'tab-buku', 'tab-kir', 'tab-rekap', 'tab-pengaturan'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    document.getElementById('btn-' + nama).classList.add('active');
+    document.getElementById('tab-' + nama).classList.remove('hidden');
+  }
+
+  function simpanPengaturanDesa() {
+    if (!db) return alert("Server belum terhubung!");
+    db.ref('pengaturan_aset_desa').update({
+      pemda: document.getElementById('setPemda').value.trim(),
+      kec: document.getElementById('setKec').value.trim(),
+      desa: document.getElementById('setDesa').value.trim(),
+      alamat: document.getElementById('setAlamat').value.trim(),
+      kades: document.getElementById('setNamaKades').value.trim(),
+      sekdes: document.getElementById('setNamaSekdes').value.trim(),
+      kaur: document.getElementById('setNamaKaur').value.trim()
+    }).then(() => {
+      alert("✅ Pengaturan kop surat & pejabat penanda tangan berhasil disimpan!");
+    });
+  }
+
+  function simpanUserLoginDesa() {
+    if (!db) return alert("Server belum terhubung!");
+    const u = document.getElementById('setUserLogin').value.trim();
+    const p = document.getElementById('setPassLogin').value.trim();
+    if (!u || p.length < 4) {
+      return alert("Username wajib diisi dan Sandi minimal 4 karakter!");
+    }
+    db.ref('pengaturan_aset_desa').update({
+      akunUser: { user: u, pass: p }
+    }).then(() => {
+      alert("✅ Username & Sandi login aplikasi berhasil diperbarui!");
+    });
+  }
+
+  function gantiPasswordDesa() {
+    if (!db) return alert("Server belum terhubung!");
+    const passBaru = document.getElementById('passwordBaru').value.trim();
+    if (passBaru.length < 4) {
+      return alert("Password pengaturan minimal 4 karakter!");
+    }
+    db.ref('pengaturan_aset_desa').update({
+      password: passBaru
+    }).then(() => {
+      passwordAdmin = passBaru;
+      document.getElementById('passwordBaru').value = "";
+      alert("✅ Password pengaturan berhasil diubah!");
+    });
+  }
+  function simpanAset() {
+    if (!db) return alert("Server belum terhubung!");
+
+    const golongan = document.getElementById('golonganAset').value;
+    const kodeBarang = document.getElementById('kodeBarang').value.trim();
+    const nup = document.getElementById('nupBarang').value.trim() || "0001";
+    const kodeGabungan = kodeBarang + "." + nup;
+    const namaBarang = document.getElementById('namaBarang').value.trim();
+    const spesifikasi = document.getElementById('spesifikasiBarang').value.trim();
+    const noDokumen = document.getElementById('noDokumen').value.trim();
+    const tglPerolehan = document.getElementById('tglPerolehan').value;
+    const tahunPerolehan = parseInt(document.getElementById('tahunPerolehan').value) || new Date().getFullYear();
+    const asalUsul = document.getElementById('asalUsul').value;
+    const lokasi = document.getElementById('lokasiBarang').value.trim() || "Kantor Desa Cibeber";
+    const jumlah = parseInt(document.getElementById('jumlahBarang').value) || 1;
+    const satuan = document.getElementById('satuanBarang').value;
+    const kondisi = document.getElementById('kondisiBarang').value;
+    const nilai = parseInt(document.getElementById('nilaiPerolehan').value) || 0;
+    const keterangan = document.getElementById('keteranganBarang').value.trim();
+
+    if (!namaBarang) return alert("Nama Jenis Barang / Aset wajib diisi!");
+
+    const dataAset = {
+      golongan,
+      kodeBarang,
+      nup,
+      kodeGabungan,
+      namaBarang,
+      spesifikasi,
+      noDokumen,
+      tglPerolehan,
+      tahunPerolehan,
+      asalUsul,
+      lokasi,
+      jumlah,
+      satuan,
+      kondisi,
+      nilai,
+      keterangan
+    };
+
+    const aksi = keySedangEdit
+      ? db.ref('aset_desa_cibeber/' + keySedangEdit).update(dataAset)
+      : db.ref('aset_desa_cibeber').push(dataAset);
+
+    aksi.then(() => {
+      alert(keySedangEdit ? "✅ Perubahan data aset desa berhasil disimpan!" : `✅ Aset "${namaBarang}" (${kodeGabungan}) berhasil dicatat ke Buku Inventaris!`);
+      batalEdit();
+    }).catch((err) => {
+      alert("Gagal menyimpan aset: " + err.message);
+    });
+  }
+  function mulaiEditAset(key) {
+    const item = semuaAset.find(a => a.key === key);
+    if (!item) return;
+
+    keySedangEdit = key;
+    document.getElementById('golonganAset').value = item.golongan || "02";
+    isiDropdownBidang();
+    document.getElementById('bidangAset').value = item.kodeBarang;
+    document.getElementById('kodeBarang').value = item.kodeBarang;
+    document.getElementById('nupBarang').value = item.nup;
+    document.getElementById('nupBarang').dataset.auto = "0";
+    updateGabunganKode();
+
+    document.getElementById('namaBarang').value = item.namaBarang || "";
+    document.getElementById('spesifikasiBarang').value = item.spesifikasi || "";
+    document.getElementById('noDokumen').value = item.noDokumen || "";
+    document.getElementById('tglPerolehan').value = item.tglPerolehan || "";
+    document.getElementById('tahunPerolehan').value = item.tahunPerolehan || 2026;
+    document.getElementById('asalUsul').value = item.asalUsul || "APBDes - Dana Desa (DD)";
+    document.getElementById('lokasiBarang').value = item.lokasi || "";
+    document.getElementById('jumlahBarang').value = item.jumlah || 1;
+    document.getElementById('satuanBarang').value = item.satuan || "Unit";
+    document.getElementById('kondisiBarang').value = item.kondisi || "Baik";
+    document.getElementById('nilaiPerolehan').value = item.nilai || 0;
+    document.getElementById('keteranganBarang').value = item.keterangan || "";
+
+    const btn = document.getElementById('btnSimpanAset');
+    btn.innerText = "💾 Simpan Perubahan Data Aset";
+    btn.style.background = "#d97706";
+    document.getElementById('btnBatalEdit').classList.remove('hidden');
+    tampilkanTab('input');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function batalEdit() {
+    keySedangEdit = null;
+    document.getElementById('namaBarang').value = "";
+    document.getElementById('spesifikasiBarang').value = "";
+    document.getElementById('noDokumen').value = "";
+    document.getElementById('lokasiBarang').value = "";
+    document.getElementById('jumlahBarang').value = "1";
+    document.getElementById('kondisiBarang').value = "Baik";
+    document.getElementById('nilaiPerolehan').value = "0";
+    document.getElementById('keteranganBarang').value = "";
+    document.getElementById('nupBarang').dataset.auto = "1";
+    updateKodeBarang();
+
+    const btn = document.getElementById('btnSimpanAset');
+    btn.innerText = "💾 Simpan ke Buku Inventaris Aset Desa";
+    btn.style.background = "#1e3a8a";
+    document.getElementById('btnBatalEdit').classList.add('hidden');
+  }
+  function bukaStiker(key) {
+    const item = semuaAset.find(a => a.key === key);
+    if (!item) return;
+
+    document.getElementById('isiStiker').innerHTML = `
+      <div class="stiker-header">
+        ${cfgDesa.pemda}<br>
+        ${cfgDesa.desa} - KEC. KIARAPEDES<br>
+        <span style="font-size:0.74rem; font-weight:normal;">LABEL INVENTARIS ASET DESA</span>
+      </div>
+      <div class="stiker-kode">${item.kodeGabungan || (item.kodeBarang + '.' + item.nup)}</div>
+      <table style="width:100%; border:none; font-size:0.78rem; margin-top:4px;">
+        <tr><td style="border:none; padding:2px 0; width:34%;">Nama Aset</td><td style="border:none; padding:2px 0;">: <strong>${item.namaBarang}</strong></td></tr>
+        <tr><td style="border:none; padding:2px 0;">Merk / Tipe</td><td style="border:none; padding:2px 0;">: ${item.spesifikasi || '-'}</td></tr>
+        <tr><td style="border:none; padding:2px 0;">Tahun / Sumber</td><td style="border:none; padding:2px 0;">: ${item.tahunPerolehan} / ${item.asalUsul}</td></tr>
+        <tr><td style="border:none; padding:2px 0;">Lokasi</td><td style="border:none; padding:2px 0;">: ${item.lokasi || '-'}</td></tr>
+      </table>
+    `;
+    document.getElementById('modalStiker').classList.remove('hidden');
+  }
+
+  function tutupStiker() {
+    document.getElementById('modalStiker').classList.add('hidden');
+    document.body.classList.remove('mode-stiker');
+  }
+
+  function cetakStiker() {
+    document.body.classList.add('mode-stiker');
+    window.print();
+    setTimeout(() => document.body.classList.remove('mode-stiker'), 500);
+  }
+  function getFilteredAset() {
+    const periode = document.getElementById('filterPeriode').value;
+    const tahunFilter = parseInt(document.getElementById('filterTahun').value) || new Date().getFullYear();
+    const golFilter = document.getElementById('filterGolongan').value;
+    const sumberFilter = document.getElementById('filterSumber').value;
+    const keyword = document.getElementById('cariAset').value.toLowerCase();
+
+    return semuaAset.filter(item => {
+      const thnItem = parseInt(item.tahunPerolehan) || 0;
+      const blnItem = item.tglPerolehan ? parseInt(item.tglPerolehan.split('-')[1], 10) : 1;
+
+      let cocokPeriode = true;
+      if (periode === "SEM1") {
+        cocokPeriode = (thnItem === tahunFilter && blnItem >= 1 && blnItem <= 6);
+      } else if (periode === "SEM2") {
+        cocokPeriode = (thnItem === tahunFilter && blnItem >= 7 && blnItem <= 12);
+      } else if (periode === "AKHIR_TAHUN") {
+        cocokPeriode = (thnItem <= tahunFilter);
+      }
+
+      const cocokGol = (golFilter === "SEMUA" || item.golongan === golFilter);
+      const cocokSumber = (sumberFilter === "SEMUA" || item.asalUsul === sumberFilter);
+      const cocokCari = !keyword ||
+        (item.namaBarang || "").toLowerCase().includes(keyword) ||
+        (item.kodeGabungan || "").toLowerCase().includes(keyword) ||
+        (item.lokasi || "").toLowerCase().includes(keyword);
+
+      return cocokPeriode && cocokGol && cocokSumber && cocokCari;
+    });
+  }
+  function renderBukuInventaris() {
+    const tbody = document.getElementById('tabelBukuAset');
+    const tfoot = document.getElementById('footBukuAset');
+    const filtered = getFilteredAset();
+
+    // Urutkan berdasarkan kode barang dan NUP sesuai tata cara Buku Inventaris Permendagri
+    filtered.sort((a, b) => (a.kodeGabungan || "").localeCompare(b.kodeGabungan || ""));
+
+    let totUnit = 0, totNilai = 0, totBaik = 0, totRR = 0, totRB = 0;
+    tbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="13" style="text-align:center;">Belum ada data aset desa pada periode/filter ini.</td></tr>`;
+      tfoot.innerHTML = "";
+    } else {
+      filtered.forEach((item, idx) => {
+        const jml = parseInt(item.jumlah) || 1;
+        const val = parseInt(item.nilai) || 0;
+        totUnit += jml;
+        totNilai += val;
+
+        const cBaik = item.kondisi === "Baik" ? "✓" : "";
+        const cRR = item.kondisi === "Rusak Ringan" ? "✓" : "";
+        const cRB = item.kondisi === "Rusak Berat" ? "✓" : "";
+
+        if (item.kondisi === "Baik") totBaik += jml;
+        else if (item.kondisi === "Rusak Ringan") totRR += jml;
+        else if (item.kondisi === "Rusak Berat") totRB += jml;
+
+        const spekGabung = [item.spesifikasi, item.noDokumen].filter(Boolean).join(" • ") || "-";
+        const tglTampil = item.tglPerolehan ? `${item.tglPerolehan} (${item.tahunPerolehan})` : item.tahunPerolehan;
+
+        tbody.innerHTML += `
+          <tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td><span class="badge-kode">${item.kodeGabungan || (item.kodeBarang + '.' + item.nup)}</span></td>
+            <td><strong>${item.namaBarang}</strong><br><small style="color:#64748b;">${item.keterangan || ''}</small></td>
+            <td>${spekGabung}</td>
+            <td>${tglTampil}</td>
+            <td>${item.asalUsul}</td>
+            <td>${item.lokasi || '-'}</td>
+            <td style="text-align:center;">${jml} ${item.satuan || 'Unit'}</td>
+            <td style="text-align:center; color:#166534; font-weight:bold;">${cBaik}</td>
+            <td style="text-align:center; color:#d97706; font-weight:bold;">${cRR}</td>
+            <td style="text-align:center; color:#dc2626; font-weight:bold;">${cRB}</td>
+            <td style="text-align:right;">Rp ${val.toLocaleString('id-ID')}</td>
+            <td class="col-aksi">
+              <button type="button" class="btn-sm-edit" onclick="mulaiEditAset('${item.key}')">✏️ Edit</button>
+              <button type="button" class="btn-sm-label" onclick="bukaStiker('${item.key}')">🏷️ Stiker</button>
+              <button type="button" class="btn-danger" onclick="hapusAset('${item.key}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="7" style="text-align:right;">JUMLAH TOTAL ASET DESA (${filtered.length} Item):</td>
+          <td style="text-align:center;">${totUnit}</td>
+          <td style="text-align:center;">${totBaik}</td>
+          <td style="text-align:center;">${totRR}</td>
+          <td style="text-align:center;">${totRB}</td>
+          <td style="text-align:right;">Rp ${totNilai.toLocaleString('id-ID')}</td>
+          <td class="col-aksi"></td>
+        </tr>
+      `;
+    }
+
+    document.getElementById('totItemAset').innerText = filtered.length;
+    document.getElementById('totUnitAset').innerText = totUnit;
+    document.getElementById('totNilaiAset').innerText = "Rp " + totNilai.toLocaleString('id-ID');
+    document.getElementById('totBaik').innerText = totBaik;
+    document.getElementById('totRR').innerText = totRR;
+    document.getElementById('totRB').innerText = totRB;
+  }
+  function cetakLaporanBuku() {
+    const periode = document.getElementById('filterPeriode').value;
+    const tahun = document.getElementById('filterTahun').value || new Date().getFullYear();
+    const gol = document.getElementById('filterGolongan').value;
+    const sumber = document.getElementById('filterSumber').value;
+    const tglTtd = document.getElementById('tglLaporanManual').value.trim() || `Cibeber, 31 Desember ${tahun}`;
+
+    let judulPeriode = `BUKU INVENTARIS ASET DESA (KESELURUHAN)`;
+    if (periode === "SEM1") {
+      judulPeriode = `BUKU INVENTARIS ASET DESA — LAPORAN SEMESTER I (JANUARI S.D. JUNI ${tahun})`;
+    } else if (periode === "SEM2") {
+      judulPeriode = `BUKU INVENTARIS ASET DESA — LAPORAN SEMESTER II (JULI S.D. DESEMBER ${tahun})`;
+    } else if (periode === "AKHIR_TAHUN") {
+      judulPeriode = `BUKU INVENTARIS ASET DESA — LAPORAN AKHIR TAHUN (S.D. 31 DESEMBER ${tahun})`;
+    }
+
+    const labelGol = gol === "SEMUA" ? "Semua Golongan (01-06)" : namaGolongan[gol];
+    const labelSmb = sumber === "SEMUA" ? "Semua Sumber Anggaran" : sumber;
+
+    document.getElementById('judulLaporanCetak').innerText = judulPeriode;
+    document.getElementById('subJudulLaporanCetak').innerText = `Tahun Anggaran: ${tahun} | Golongan: ${labelGol} | Sumber: ${labelSmb}`;
+    document.getElementById('ttdTanggalTampil').innerText = tglTtd;
+
+    document.body.classList.remove('mode-stiker');
+    window.print();
+  }
+  function updateDaftarRuanganKIR() {
+    const sel = document.getElementById('pilihRuanganKIR');
+    if (!sel) return;
+    const valLama = sel.value;
+
+    const ruangSet = new Set();
+    semuaAset.forEach(a => {
+      if (a.lokasi && a.lokasi.trim() !== "") {
+        ruangSet.add(a.lokasi.trim());
+      }
+    });
+
+    sel.innerHTML = `<option value="">-- Pilih Ruangan --</option>`;
+    Array.from(ruangSet).sort().forEach(r => {
+      sel.innerHTML += `<option value="${r}">${r}</option>`;
+    });
+    sel.value = valLama;
+  }
+
+  function renderKIR() {
+    const ruang = document.getElementById('pilihRuanganKIR').value;
+    const tbody = document.getElementById('tabelKIR');
+    document.getElementById('kirNamaRuangan').innerText = ruang || "-";
+
+    if (!ruang) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">Pilih ruangan di atas untuk menampilkan daftar aset.</td></tr>`;
+      document.getElementById('kirTotUnit').innerText = "0";
+      document.getElementById('kirTotNilai').innerText = "Rp 0";
+      return;
+    }
+
+    const list = semuaAset.filter(a => (a.lokasi || "").trim() === ruang);
+    list.sort((a, b) => (a.kodeGabungan || "").localeCompare(b.kodeGabungan || ""));
+
+    let totUnit = 0, totNilai = 0;
+    tbody.innerHTML = "";
+
+    list.forEach((item, idx) => {
+      const jml = parseInt(item.jumlah) || 1;
+      const val = parseInt(item.nilai) || 0;
+      totUnit += jml;
+      totNilai += val;
+
+      tbody.innerHTML += `
+        <tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td><span class="badge-kode">${item.kodeGabungan || (item.kodeBarang + '.' + item.nup)}</span></td>
+          <td><strong>${item.namaBarang}</strong></td>
+          <td>${item.spesifikasi || '-'}</td>
+          <td style="text-align:center;">${item.tahunPerolehan}</td>
+          <td style="text-align:center;">${jml} ${item.satuan || 'Unit'}</td>
+          <td style="text-align:center;">${item.kondisi}</td>
+          <td style="text-align:right;">Rp ${val.toLocaleString('id-ID')}</td>
+        </tr>
+      `;
+    });
+
+    document.getElementById('kirTotUnit').innerText = totUnit;
+    document.getElementById('kirTotNilai').innerText = "Rp " + totNilai.toLocaleString('id-ID');
+  }
+
+  function cetakKIR() {
+    const ruang = document.getElementById('pilihRuanganKIR').value;
+    if (!ruang) return alert("Pilih ruangan terlebih dahulu!");
+    const pj = document.getElementById('pjRuanganKIR').value.trim();
+
+    document.getElementById('judulLaporanCetak').innerText = `KARTU INVENTARIS RUANGAN (KIR)`;
+    document.getElementById('subJudulLaporanCetak').innerText = `Ruangan: ${ruang}` + (pj ? ` | Penanggung Jawab: ${pj}` : "");
+    document.getElementById('ttdTanggalTampil').innerText = document.getElementById('tglLaporanManual').value.trim();
+
+    document.body.classList.remove('mode-stiker');
+    window.print();
+  }
+  function renderRekap() {
+    const gridGol = document.getElementById('gridRekapGolongan');
+    const tbodySumber = document.getElementById('tabelRekapSumber');
+    if (!gridGol || !tbodySumber) return;
+
+    gridGol.innerHTML = "";
+    ["01", "02", "03", "04", "05", "06"].forEach(kode => {
+      const list = semuaAset.filter(a => a.golongan === kode);
+      const jmlItem = list.length;
+      const jmlUnit = list.reduce((s, a) => s + (parseInt(a.jumlah) || 1), 0);
+      const jmlNilai = list.reduce((s, a) => s + (parseInt(a.nilai) || 0), 0);
+
+      gridGol.innerHTML += `
+        <div class="gol-card">
+          <h4>${namaGolongan[kode]}</h4>
+          <p style="margin:3px 0;">${jmlItem} Jenis (${jmlUnit} Unit)</p>
+          <div class="angka">Rp ${jmlNilai.toLocaleString('id-ID')}</div>
+        </div>
+      `;
+    });
+
+    const daftarSumber = [
+      "Kekayaan Asli Desa",
+      "Pendapatan Asli Desa (PAD)",
+      "APBDes - Dana Desa (DD)",
+      "APBDes - Alokasi Dana Desa (ADD)",
+      "APBDes - Bagi Hasil Pajak & Retribusi (PBH)",
+      "Bantuan Pemerintah (Pusat/Provinsi/Kabupaten)",
+      "Hibah / Sumbangan Pihak Ketiga",
+      "Perolehan Lain yang Sah"
+    ];
+
+    tbodySumber.innerHTML = "";
+    let grandItem = 0, grandUnit = 0, grandNilai = 0;
+
+    daftarSumber.forEach(smb => {
+      const list = semuaAset.filter(a => a.asalUsul === smb);
+      const jmlItem = list.length;
+      const jmlUnit = list.reduce((s, a) => s + (parseInt(a.jumlah) || 1), 0);
+      const jmlNilai = list.reduce((s, a) => s + (parseInt(a.nilai) || 0), 0);
+
+      grandItem += jmlItem;
+      grandUnit += jmlUnit;
+      grandNilai += jmlNilai;
+
+      tbodySumber.innerHTML += `
+        <tr>
+          <td><strong>${smb}</strong></td>
+          <td style="text-align:center;">${jmlItem}</td>
+          <td style="text-align:center;">${jmlUnit}</td>
+          <td style="text-align:right;">Rp ${jmlNilai.toLocaleString('id-ID')}</td>
+        </tr>
+      `;
+    });
+
+    tbodySumber.innerHTML += `
+      <tr style="background:#f1f5f9; font-weight:bold;">
+        <td>TOTAL KESELURUHAN KEKAYAAN DESA</td>
+        <td style="text-align:center;">${grandItem}</td>
+        <td style="text-align:center;">${grandUnit}</td>
+        <td style="text-align:right;">Rp ${grandNilai.toLocaleString('id-ID')}</td>
+      </tr>
+    `;
+  }
+  function hapusAset(key) {
+    if (confirm("Yakin ingin menghapus data aset desa ini dari Buku Inventaris?")) {
+      db.ref('aset_desa_cibeber/' + key).remove();
+    }
+  }
+
+  function exportCSV() {
+    const dataExport = getFilteredAset();
+    if (dataExport.length === 0) return alert("Belum ada data aset pada filter ini untuk diunduh.");
+
+    dataExport.sort((a, b) => (a.kodeGabungan || "").localeCompare(b.kodeGabungan || ""));
+
+    let csv = "No,Golongan,Kode Barang,NUP,Kode Gabungan,Nama Jenis Barang,Merk/Type/Spesifikasi,No Dokumen/Sertifikat/BPKB,Tanggal Perolehan,Tahun Perolehan,Asal-Usul/Sumber Anggaran,Lokasi/Ruangan,Jumlah,Satuan,Kondisi,Nilai Perolehan (Rp),Keterangan\n";
+
+    dataExport.forEach((a, idx) => {
+      csv += `${idx + 1},"${namaGolongan[a.golongan] || a.golongan}","${a.kodeBarang}","${a.nup}","${a.kodeGabungan || (a.kodeBarang + '.' + a.nup)}","${a.namaBarang}","${a.spesifikasi || ''}","${a.noDokumen || ''}","${a.tglPerolehan || ''}",${a.tahunPerolehan},"${a.asalUsul}","${a.lokasi || ''}",${a.jumlah || 1},"${a.satuan || 'Unit'}","${a.kondisi}",${a.nilai || 0},"${a.keterangan || ''}"\n`;
+    });
+
+    const periode = document.getElementById('filterPeriode').value;
+    const tahun = document.getElementById('filterTahun').value || new Date().getFullYear();
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `Buku_Inventaris_Aset_Desa_Cibeber_${periode}_${tahun}.csv`;
+    link.click();
+  }
+</script>
+
+</body>
+</html>
